@@ -1,0 +1,29 @@
+{% extends "MainApp/base.html" %}
+
+{% block title %}Skills | Allie Tobin{% endblock title %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container narrow-container">
+        <p class="eyebrow">TOOLS &amp; TOPICS</p>
+        <h1>Skills I’m developing</h1>
+        <p class="page-lead">These are the technologies and areas represented in the projects collected here. I’ll add more detail as I document each project.</p>
+    </div>
+</section>
+<section class="section-block">
+    <div class="container">
+        <div class="skills-grid">
+            <article class="skill-card">
+                <span class="skill-index">01</span>
+                <p class="eyebrow">AI &amp; AGENTS</p>
+                <h2>LangChain</h2>
+                <p>Agent project focused on job search.</p>
+                <a class="card-link" href="https://github.com/allietobin17/langchain_project.git" target="_blank" rel="noopener noreferrer">View GitHub project <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="skill-card"><span class="skill-index">02</span><p class="eyebrow">WORKFLOW AUTOMATION</p><h2>n8n</h2><p>Agent workflow project for a handyman use case.</p></article>
+            <article class="skill-card"><span class="skill-index">03</span><p class="eyebrow">MACHINE LEARNING</p><h2>scikit-learn</h2><p>Classification and confusion-matrix evaluation.</p></article>
+            <article class="skill-card"><span class="skill-index">04</span><p class="eyebrow">WEB DEVELOPMENT</p><h2>Django</h2><p>Building this portfolio as a Django website.</p></article>
+        </div>
+    </div>
+</section>
+{% endblock content %}

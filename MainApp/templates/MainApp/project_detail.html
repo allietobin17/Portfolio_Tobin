@@ -1,0 +1,118 @@
+{% extends "MainApp/base.html" %}
+{% load static %}
+
+{% block title %}{{ project.title }} | Allie Tobin{% endblock title %}
+
+{% block content %}
+<section class="page-hero project-hero">
+    <div class="container narrow-container">
+        <a class="back-link" href="{% url 'MainApp:projects' %}">← All projects</a>
+        <p class="eyebrow">PROJECT DETAILS</p>
+        <h1>{{ project.title }}</h1>
+        <p class="page-lead">{{ project.summary }}</p>
+    </div>
+</section>
+<section class="section-block">
+    <div class="container narrow-container">
+        <div class="detail-grid">
+            <section class="detail-item">
+                <p class="eyebrow">01 / THE CONTEXT</p>
+                <h2>{% if project.slug == 'movie-trailer' %}Creative goal{% else %}Business problem{% endif %}</h2>
+                <p>{{ project.business_problem|default:"Project context will be added." }}</p>
+            </section>
+            <section class="detail-item">
+                <p class="eyebrow">02 / THE TOOLKIT</p>
+                <h2>Tools used</h2>
+                <p>{{ project.tools_used|default:"Tools used will be added." }}</p>
+            </section>
+            <section class="detail-item">
+                <p class="eyebrow">03 / THE BUILD</p>
+                <h2>Key features</h2>
+                <p>{{ project.key_features|default:"A description of the project features will be added." }}</p>
+            </section>
+            <section class="detail-item">
+                <p class="eyebrow">04 / MY CONTRIBUTION</p>
+                <h2>Your role / contribution</h2>
+                <p>{{ project.contribution|default:"My role and contributions will be added." }}</p>
+            </section>
+            <section class="detail-item">
+                <p class="eyebrow">05 / THE CHALLENGE</p>
+                <h2>Biggest challenge</h2>
+                <p>{{ project.challenge|default:"The biggest challenge will be described here." }}</p>
+            </section>
+            <section class="detail-item">
+                <p class="eyebrow">06 / WHAT I LEARNED</p>
+                <h2>What I learned</h2>
+                <p>{{ project.lessons_learned|default:"Lessons learned will be added." }}</p>
+            </section>
+        </div>
+        <section class="visual-panel">
+            {% if project.slug == 'movie-trailer' %}
+            <p class="eyebrow">07 / WATCH THE TRAILER</p>
+            <video class="project-video" controls preload="metadata" playsinline aria-label="Rush the River movie trailer">
+                <source src="{% static 'MainApp/videos/rush-the-river.mp4' %}" type="video/mp4">
+                Your browser does not support video playback.
+                <a href="{% static 'MainApp/videos/rush-the-river.mp4' %}">Download the trailer</a>.
+            </video>
+            <section class="poster-gallery-section" aria-labelledby="poster-gallery-title">
+                <p class="eyebrow">POSTER ITERATIONS</p>
+                <h2 id="poster-gallery-title">From first idea to final direction</h2>
+                <div class="poster-gallery">
+                    <figure class="poster-card">
+                        <img src="{% static 'MainApp/images/blackwater-regatta-poster.png' %}" alt="Initial AI-generated Blackwater Regatta poster, with two rowers beside a dark river">
+                        <figcaption><strong>Initial concept</strong><span>The first poster used the wrong title and did not reflect the requested Roman setting.</span></figcaption>
+                    </figure>
+                    <figure class="poster-card">
+                        <img src="{% static 'MainApp/images/rush-the-river-poster.png' %}" alt="Revised Rush the River poster showing two Roman warrior characters in an arena">
+                        <figcaption><strong>Revised poster</strong><span>More specific direction produced the requested title, Roman setting, and warrior characters.</span></figcaption>
+                    </figure>
+                </div>
+            </section>
+            {% elif project.slug == 'n8n-job-search-agent' %}
+            <p class="eyebrow">07 / WORKFLOW OVERVIEW</p>
+            <figure class="project-figure">
+                <img class="project-image" src="{% static 'MainApp/images/job-search-agent-workflow.png' %}" alt="n8n job-search workflow connecting a chat trigger to an AI agent, Adzuna HTTP search, structured output, JavaScript formatting, Google Sheets, and a final chat response">
+                <figcaption>Two parallel branches return the chat reply and log job results to the sheet.</figcaption>
+            </figure>
+            <div class="project-demo">
+                <p class="eyebrow">08 / WORKFLOW DEMO</p>
+                <video class="project-video" controls preload="metadata" playsinline aria-label="Screen recording demo of the n8n job-search agent">
+                    <source src="{% static 'MainApp/videos/job-search-agent-demo.mp4' %}" type="video/mp4">
+                    Your browser does not support video playback.
+                    <a href="{% static 'MainApp/videos/job-search-agent-demo.mp4' %}">Download the workflow demo</a>.
+                </video>
+            </div>
+            {% elif project.slug == 'n8n-handyman-agent' %}
+            <p class="eyebrow">07 / WORKFLOW OVERVIEW</p>
+            <figure class="project-figure">
+                <img class="project-image" src="{% static 'MainApp/images/handyman-agent-workflow.png' %}" alt="n8n handyman service workflow from a Google Sheets trigger through intake, pricing, scheduling, communications, review, and Gmail steps">
+                <figcaption>Separate agents handle intake, pricing, scheduling, and customer communication, with review paths for exceptions.</figcaption>
+            </figure>
+            {% elif project.image %}
+            <p class="eyebrow">07 / PROJECT VISUAL</p>
+            <img class="project-image" src="{{ project.image.url }}" alt="Screenshot or visual for {{ project.title }}">
+            {% else %}
+            <p class="eyebrow">07 / PROJECT VISUAL</p>
+            <div class="visual-placeholder"><span aria-hidden="true">✳</span><p>A project screenshot or visual will go here.</p></div>
+            {% endif %}
+        </section>
+        <div class="project-links">
+            {% if project.github_url %}<a class="button button-dark" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">View GitHub <span aria-hidden="true">↗</span></a>{% endif %}
+            {% if project.demo_url %}
+                {% if project.slug == 'n8n-handyman-agent' %}
+                <a class="button button-outline" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">Watch video demo <span aria-hidden="true">↗</span></a>
+                {% else %}
+                <a class="button button-outline" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">Open project <span aria-hidden="true">↗</span></a>
+                {% endif %}
+            {% endif %}
+            {% if not project.github_url and not project.demo_url %}
+                {% if project.slug == 'n8n-job-search-agent' %}
+                <p class="link-note">This workflow runs in n8n; watch the recording above for a walkthrough.</p>
+                {% else %}
+                <p class="link-note">GitHub or demo link will be added.</p>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock content %}

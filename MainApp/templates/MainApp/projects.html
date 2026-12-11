@@ -1,0 +1,35 @@
+{% extends "MainApp/base.html" %}
+
+{% block title %}Projects | Allie Tobin{% endblock title %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">THE WORK</p>
+        <h1>Projects &amp; experiments</h1>
+        <p class="page-lead">A growing collection of class projects in AI, automation, machine learning, and web development.</p>
+    </div>
+</section>
+<section class="section-block projects-preview">
+    <div class="container">
+        <div class="row project-grid">
+            {% for project in projects %}
+            <div class="col-md-6 col-lg-4">
+                <article class="project-card">
+                    <div class="project-card-top">
+                        <span class="project-number">0{{ forloop.counter }}</span>
+                        <span class="card-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <p class="project-kicker">{% if project.tools_used %}{{ project.tools_used }}{% else %}CLASS PROJECT{% endif %}</p>
+                    <h2><a href="{{ project.get_absolute_url }}">{{ project.title }}</a></h2>
+                    <p class="project-summary">{{ project.summary }}</p>
+                    <a class="card-link" href="{{ project.get_absolute_url }}">View project <span aria-hidden="true">→</span></a>
+                </article>
+            </div>
+            {% empty %}
+            <div class="col-12"><p class="empty-state">Project information is being added.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock content %}

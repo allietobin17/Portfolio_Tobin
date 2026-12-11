@@ -1,17 +1,82 @@
 {% extends "MainApp/base.html" %}
 
-{% block page_header %}
-<div class="jumbotron">
-    <h1 class="display-3">Track your learning.</h1>
-    <p class="lead">Make your own Learning Log, and keep a list of the
-        topics you're learning about. Whenever you learn something new
-        about a topic, make an entry summarizing what you've learned.
-    </p>
+{% block title %}Allie Tobin | AI & Django Portfolio{% endblock title %}
 
-    {% if user.is_authenticated %}
-    <a class="btn btn-lg btn-primary" href="{% url 'MainApp:topics' %}" role="button">View my topics &raquo;</a>
-    {% else %}
-    <a class="btn btn-lg btn-primary" href="{% url 'users:register' %}" role="button">Register &raquo;</a>
-    {% endif %}
-</div>
-{% endblock page_header %}
+{% block content %}
+<section class="hero-section">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <p class="eyebrow"><span class="status-dot"></span> AI &amp; Django Portfolio</p>
+            <h1>Building useful things,<br><span>one project at a time.</span></h1>
+            <p class="hero-intro">I’m Allie. This portfolio brings together projects from my AI and web development coursework, along with what I learned while building them.</p>
+            <div class="hero-actions">
+                <a class="button button-dark" href="{% url 'MainApp:projects' %}">Explore my projects <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="{% url 'MainApp:about' %}">A little about me <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="hero-meta">
+                <span>PROJECT-BASED LEARNING</span>
+                <span class="meta-divider" aria-hidden="true"></span>
+                <span>AI · AUTOMATION · WEB</span>
+            </div>
+        </div>
+        <div class="hero-art" aria-label="Abstract illustration representing connected ideas">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+            <div class="hero-core"><span>AT</span></div>
+            <div class="orbit-label label-top">LEARN</div>
+            <div class="orbit-label label-right">BUILD</div>
+            <div class="orbit-label label-bottom">REFLECT</div>
+            <div class="orbit-label label-left">REPEAT</div>
+            <span class="spark spark-one" aria-hidden="true">✳</span>
+            <span class="spark spark-two" aria-hidden="true">✳</span>
+        </div>
+    </div>
+</section>
+
+<section class="section-block projects-preview" id="projects">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">SELECTED COURSEWORK</p>
+                <h2>Projects in progress</h2>
+            </div>
+            <a class="text-link" href="{% url 'MainApp:projects' %}">All projects <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="row project-grid">
+            {% for project in projects %}
+            <div class="col-md-6 col-lg-4">
+                <article class="project-card">
+                    <div class="project-card-top">
+                        <span class="project-number">0{{ forloop.counter }}</span>
+                        <span class="card-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <p class="project-kicker">{% if project.tools_used %}{{ project.tools_used }}{% else %}CLASS PROJECT{% endif %}</p>
+                    <h3><a href="{{ project.get_absolute_url }}">{{ project.title }}</a></h3>
+                    <p class="project-summary">{{ project.summary }}</p>
+                    <a class="card-link" href="{{ project.get_absolute_url }}">View project <span aria-hidden="true">→</span></a>
+                </article>
+            </div>
+            {% empty %}
+            <div class="col-12"><p class="empty-state">Project information is being added.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="assistant-section">
+    <div class="container assistant-card">
+        <div class="assistant-icon" aria-hidden="true"><span>✳</span></div>
+        <div class="assistant-copy">
+            <p class="eyebrow">ON THIS SITE</p>
+            <h2>Curious about my work?</h2>
+            {% if CHATBASE_CHATBOT_ID %}
+            <p>Ask my AI assistant a question using the chat button. Its answers depend on the information configured in the assistant.</p>
+            {% else %}
+            <p>My AI assistant will be available here once its Chatbase bot and project information are ready.</p>
+            {% endif %}
+        </div>
+        <span class="assistant-status">{% if CHATBASE_CHATBOT_ID %}CHAT AVAILABLE{% else %}COMING SOON{% endif %}</span>
+    </div>
+</section>
+{% endblock content %}

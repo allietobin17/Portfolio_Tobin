@@ -1,0 +1,95 @@
+{% extends "MainApp/base.html" %}
+{% load static %}
+
+{% block title %}Resume | Alexandra Tobin{% endblock title %}
+
+{% block content %}
+<section class="page-hero resume-hero">
+    <div class="container narrow-container">
+        <p class="eyebrow">FINANCE · MANAGEMENT INFORMATION SYSTEMS</p>
+        <h1>Alexandra <span>“Allie” Tobin</span></h1>
+        <p class="resume-contact">
+            Arlington Heights, Illinois
+            <span aria-hidden="true">·</span>
+            <a href="mailto:allietoberson17@gmail.com">allietoberson17@gmail.com</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://www.linkedin.com/in/allie-tobin" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        </p>
+        <p class="page-lead">Finance and Management Information Systems candidate with experience in Excel, financial statement analysis, presentations, and team-based work. Interested in financial or management information systems internships.</p>
+        <a class="button button-dark resume-download" href="{% static 'MainApp/files/Alexandra-Tobin-Resume.docx' %}" download>Download resume <span aria-hidden="true">↓</span></a>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="container narrow-container resume-content">
+        <section class="resume-section">
+            <p class="eyebrow">EDUCATION</p>
+            <div class="resume-entry">
+                <div class="resume-entry-heading">
+                    <h2>Baylor University</h2>
+                    <span>Waco, Texas · Expected May 2027</span>
+                </div>
+                <p>Majors: Finance and Management Information Systems</p>
+                <p>GPA: 3.47 · Dean’s Academic Honor List, Spring 2024</p>
+            </div>
+        </section>
+
+        <section class="resume-section">
+            <p class="eyebrow">EXPERIENCE</p>
+            <div class="resume-entry">
+                <div class="resume-entry-heading">
+                    <h2>Buffalo Grove Park District</h2>
+                    <span>Buffalo Grove, IL · Summer 2023–Summer 2024</span>
+                </div>
+                <h3>Summer Camp Counselor</h3>
+                <ul>
+                    <li>Led daily activities and ensured safety for groups of children on-site and off-site.</li>
+                    <li>Coordinated group outing logistics, including bicycle excursions, to support team cohesion.</li>
+                    <li>Managed emergency response procedures and completed incident reports.</li>
+                    <li>Recognized by supervisors for proactive leadership and conflict resolution.</li>
+                </ul>
+            </div>
+
+            <div class="resume-entry">
+                <div class="resume-entry-heading">
+                    <h2>Archdiocese of Chicago</h2>
+                    <span>Wheeling Township, IL · Fall 2020–Winter 2024</span>
+                </div>
+                <h3>Food Runner</h3>
+                <ul>
+                    <li>Delivered meals to elderly, disabled, and homebound community members.</li>
+                    <li>Packaged and served meals at a senior center to support community wellness.</li>
+                    <li>Built rapport with clients and coordinated routes to improve efficiency.</li>
+                </ul>
+            </div>
+
+            <div class="resume-entry">
+                <div class="resume-entry-heading">
+                    <h2>Arlington Heights Park District</h2>
+                    <span>Arlington Heights, IL · Spring and Fall 2019</span>
+                </div>
+                <h3>Soccer Referee</h3>
+                <ul>
+                    <li>Officiated youth soccer games, ensuring rule compliance and sportsmanship.</li>
+                    <li>Explained rules and clarifications to players, coaches, and parents to reduce disputes.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="resume-section">
+            <p class="eyebrow">LEADERSHIP &amp; ACTIVITIES</p>
+            <div class="resume-entry">
+                <div class="resume-entry-heading">
+                    <h2>Model Organization of American States</h2>
+                    <span>Waco, Texas · 2025–Present</span>
+                </div>
+                <h3>Budget Committee Member</h3>
+                <ul>
+                    <li>Allocated budget for selected-country resolutions, aligning funding with strategic goals.</li>
+                </ul>
+            </div>
+            <p class="resume-organizations"><strong>Organizations:</strong> Alpha Phi Sorority, Baylor University Hellenic Society, Baylor Crew Team, Model Organization of American States.</p>
+        </section>
+    </div>
+</section>
+{% endblock content %}

@@ -1,85 +1,34 @@
-from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404, redirect, render
-from django.http import Http404
-from .forms import EntryForm, TopicForm
-from .models import Entry, Topic
+from django.shortcuts import get_object_or_404, render
+from .models import Project
 
 
 def index(request):
-    return render(request, 'MainApp/index.html')
+    projects = Project.objects.all()
+    return render(request, 'MainApp/index.html', {'projects': projects})
 
 
-@login_required
-def topics(request):
-    topics = Topic.objects.filter(owner=request.user).order_by('date_added')
-    context = {'all_topics': topics}
-    return render(request, 'MainApp/topics.html', context)
+def about(request):
+    return render(request, 'MainApp/about.html')
 
 
-@login_required
-def topic(request, topic_id):
-    t = get_object_or_404(Topic, id=topic_id, owner=request.user)
-    entries = Entry.objects.filter(topic=t).order_by('-date_added')
-
-    context = {'topic': t, 'entries': entries}
-    return render(request, 'MainApp/topic.html', context)
+def projects(request):
+    return render(request, 'MainApp/projects.html', {
+        'projects': Project.objects.all(),
+    })
 
 
-@login_required
-def new_topic(request):
-    if request.method == 'POST':
-        form = TopicForm(data=request.POST)
-
-        if form.is_valid():
-            new_topic = form.save(commit=False)
-            new_topic.owner = request.user
-            new_topic.save()
-            return redirect('MainApp:topics')
-    else:
-        form = TopicForm()
-
-    context = {'form': form}
-    return render(request, 'MainApp/new_topic.html', context)
+def project_detail(request, slug):
+    project = get_object_or_404(Project, slug=slug)
+    return render(request, 'MainApp/project_detail.html', {'project': project})
 
 
-@login_required
-def new_entry(request, topic_id):
-    topic = get_object_or_404(Topic, id=topic_id, owner=request.user)
-
-    if topic.owner != request.user:
-        raise Http404
-
-    if request.method == 'POST':
-        form = EntryForm(data=request.POST)
-
-        if form.is_valid():
-            entry = form.save(commit=False)
-            entry.topic = topic
-            entry.save()
-            return redirect('MainApp:topic', topic_id=topic.id)
-    else:
-        form = EntryForm()
-
-    context = {'topic': topic, 'form': form}
-    return render(request, 'MainApp/new_entry.html', context)
+def skills(request):
+    return render(request, 'MainApp/skills.html')
 
 
-@login_required
-def edit_entry(request, entry_id):
-    entry = get_object_or_404(Entry, id=entry_id, topic__owner=request.user)
-    topic = entry.topic
+def resume(request):
+    return render(request, 'MainApp/resume.html')
 
-    if topic.owner != request.user:
-        raise Http404
 
-    if request.method == 'POST':
-        form = EntryForm(data=request.POST, instance=entry)
-
-        if form.is_valid():
-            form.save()
-            return redirect('MainApp:topic', topic_id=topic.id)
-    else:
-        form = EntryForm(instance=entry)
-
-    context = {'form': form, 'topic': topic, 'entry': entry}
-    return render(request, 'MainApp/edit_entry.html', context)
+def contact(request):
+    return render(request, 'MainApp/contact.html')

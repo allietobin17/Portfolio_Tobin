@@ -1,65 +1,68 @@
-{% load bootstrap4 %}
-
+{% load bootstrap4 static %}
 <!doctype html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Learning Log</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f5">
+    <title>{% block title %}Allie Tobin | Portfolio{% endblock title %}</title>
     {% bootstrap_css %}
-    {% bootstrap_javascript jquery='full' %}
+    <link rel="stylesheet" href="{% static 'MainApp/portfolio.css' %}">
+    {% block extra_head %}{% endblock extra_head %}
 </head>
-
 <body>
-    <nav class="navbar navbar-expand-md navbar-light bg-light mb-4 border">
-        <a class="navbar-brand" href="{% url 'MainApp:index' %}">Learning Log</a>
-
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse"
-            aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav mr-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'MainApp:topics' %}">Topics</a>
-                </li>
-            </ul>
-
-            <ul class="navbar-nav ml-auto">
-                {% if user.is_authenticated %}
-                <li class="nav-item">
-                    <span class="navbar-text">Hello, {{ user.username }}.</span>
-                </li>
-                <li class="nav-item">
-                    <form action="{% url 'users:logout' %}" method="post" class="m-0">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-link nav-link">Log out</button>
-                    </form>
-                </li>
-                {% else %}
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'users:register' %}">Register</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'users:login' %}">Log in</a>
-                </li>
-                {% endif %}
-            </ul>
+    <nav class="navbar navbar-expand-lg navbar-light site-nav">
+        <div class="container">
+            <a class="navbar-brand brand-mark" href="{% url 'MainApp:index' %}">
+                <span class="brand-dot" aria-hidden="true"></span> Allie Tobin
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#siteNavigation"
+                aria-controls="siteNavigation" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="siteNavigation">
+                <ul class="navbar-nav ml-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'MainApp:about' %}">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'MainApp:projects' %}">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'MainApp:skills' %}">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'MainApp:resume' %}">Resume</a></li>
+                    <li class="nav-item"><a class="nav-link nav-contact" href="{% url 'MainApp:contact' %}">Contact</a></li>
+                </ul>
+            </div>
         </div>
     </nav>
 
-    <main role="main" class="container">
-        <div class="pb-2 mb-2 border-bottom">
-            {% block page_header %}{% endblock page_header %}
-        </div>
-
-        <div>
-            {% block content %}{% endblock content %}
-        </div>
+    <main>
+        {% block content %}{% endblock content %}
     </main>
-</body>
 
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>Allie Tobin · AI &amp; Django Portfolio</span>
+            <a href="{% url 'MainApp:index' %}">Back to top ↑</a>
+        </div>
+    </footer>
+    {% bootstrap_javascript jquery='full' %}
+    {% if CHATBASE_CHATBOT_ID %}
+    <script>
+        (function () {
+            if (!window.chatbase || window.chatbase("getState") !== "initialized") {
+                window.chatbase = (...args) => {
+                    if (!window.chatbase.q) window.chatbase.q = [];
+                    window.chatbase.q.push(args);
+                };
+                window.chatbase = new Proxy(window.chatbase, {
+                    get(target, property) {
+                        if (property === "q") return target.q;
+                        return (...args) => target(property, ...args);
+                    }
+                });
+            }
+            window.chatbase("init", { chatbotId: "{{ CHATBASE_CHATBOT_ID|escapejs }}" });
+        })();
+    </script>
+    <script src="https://www.chatbase.co/embed.min.js" id="{{ CHATBASE_CHATBOT_ID }}" defer></script>
+    {% endif %}
+    {% block extra_scripts %}{% endblock extra_scripts %}
+</body>
 </html>

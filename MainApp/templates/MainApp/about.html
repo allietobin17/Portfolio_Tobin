@@ -1,0 +1,23 @@
+{% extends "MainApp/base.html" %}
+
+{% block title %}About | Allie Tobin{% endblock title %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container narrow-container">
+        <p class="eyebrow">ABOUT</p>
+        <h1>A portfolio shaped by <span>curiosity and practice.</span></h1>
+        <p class="page-lead">I’m Allie Tobin, and this is where I’m collecting the projects I build in class as I learn about AI, automation, and web development.</p>
+    </div>
+</section>
+<section class="section-block">
+    <div class="container narrow-container">
+        <div class="about-panel">
+            <p class="eyebrow">MY APPROACH</p>
+            <h2>Learn it. Build it. Explain it.</h2>
+            <p>Each project here is an opportunity to turn a new idea into something concrete, work through the challenges, and reflect on what I would improve next. I’m adding the project stories, visuals, and links as I prepare this site for my portfolio presentation.</p>
+            <a class="text-link" href="{% url 'MainApp:projects' %}">See the project collection <span aria-hidden="true">→</span></a>
+        </div>
+    </div>
+</section>
+{% endblock content %}
