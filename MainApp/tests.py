@@ -154,6 +154,22 @@ class PortfolioPagesTests(TestCase):
         self.assertContains(response, 'A project screenshot or visual will go here.')
         self.assertNotContains(response, '<video', html=False)
 
+    def test_digit_classifier_has_project_details_and_repository_link(self):
+        project = Project.objects.get(slug='handwritten-digit-classifier')
+
+        response = self.client.get(project.get_absolute_url())
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Handwritten Digit Classifier')
+        self.assertContains(response, 'k-nearest neighbors')
+        self.assertContains(response, 'confusion-matrix heatmap')
+        self.assertContains(response, 'Python, scikit-learn, pandas')
+        self.assertContains(
+            response,
+            'href="https://github.com/allietobin17/machinelearning_project.git"',
+        )
+        self.assertContains(response, 'A project screenshot or visual will go here.')
+
     def test_handyman_agent_displays_workflow_and_video_link(self):
         project = Project.objects.get(slug='n8n-handyman-agent')
 
