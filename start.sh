@@ -1,7 +1,7 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -o errexit
 
-# Run migrations
-python manage.py migrate
+python manage.py collectstatic --no-input
+python manage.py migrate --no-input
 
-# Start gunicorn
-gunicorn learning_log.wsgi:application
+exec gunicorn learning_log.wsgi:application --bind "0.0.0.0:${PORT:-10000}"
