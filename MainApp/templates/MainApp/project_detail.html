@@ -88,6 +88,70 @@
                 <img class="project-image" src="{% static 'MainApp/images/handyman-agent-workflow.png' %}" alt="n8n handyman service workflow from a Google Sheets trigger through intake, pricing, scheduling, communications, review, and Gmail steps">
                 <figcaption>Separate agents handle intake, pricing, scheduling, and customer communication, with review paths for exceptions.</figcaption>
             </figure>
+            {% elif project.slug == 'langchain-job-search-agent' %}
+            <p class="eyebrow">07 / PROJECT VISUALS</p>
+            <div class="project-gallery">
+                <figure class="project-figure">
+                    <img class="project-image" src="{% static 'MainApp/images/langchain-chat-assistant.png' %}" alt="LangChain chat assistant Python code displayed in VS Code">
+                    <figcaption>The conversational Python example uses a system prompt and keeps chat history for follow-up questions.</figcaption>
+                </figure>
+                <figure class="project-figure">
+                    <img class="project-image" src="{% static 'MainApp/images/langchain-agent-terminal.png' %}" alt="LangChain Chat Assistant running in the terminal and waiting for a user prompt">
+                    <figcaption>The assistant starts in the terminal and waits for a prompt.</figcaption>
+                </figure>
+            </div>
+            {% elif project.slug == 'pickleball' %}
+            <p class="eyebrow">07 / PROJECT VISUALS</p>
+            <div class="project-gallery">
+                <figure class="project-figure">
+                    <img class="project-image" src="{% static 'MainApp/images/rally-pickleball-dashboard.png' %}" alt="Rally Pickleball dashboard showing league creation and joined leagues">
+                    <figcaption>The dashboard brings a player’s leagues and league actions together.</figcaption>
+                </figure>
+                <figure class="project-figure">
+                    <img class="project-image" src="{% static 'MainApp/images/rally-pickleball-league-schedule.png' %}" alt="Rally Pickleball league schedule with match score entry and team standings">
+                    <figcaption>League pages combine weekly schedules, score entry, standings, and division criteria.</figcaption>
+                </figure>
+                <figure class="project-figure">
+                    <img class="project-image" src="{% static 'MainApp/images/rally-pickleball-schedule-standings.png' %}" alt="Rally Pickleball schedule and standings for a women's doubles league">
+                    <figcaption>A schedule view shows weekly matchups alongside current team standings.</figcaption>
+                </figure>
+            </div>
+            {% elif project.slug == 'handwritten-digit-classifier' %}
+            <p class="eyebrow">07 / PROJECT VISUALS</p>
+            <div class="project-gallery">
+                <figure class="project-figure">
+                    <img class="project-image" src="{% static 'MainApp/images/handwritten-digit-examples.png' %}" alt="Examples of handwritten digit images used by the classifier">
+                    <figcaption>Sample handwritten digits from the classification exercise.</figcaption>
+                </figure>
+                <figure class="project-figure">
+                    <img class="project-image" src="{% static 'MainApp/images/handwritten-digit-confusion-matrix.png' %}" alt="Confusion matrix comparing predicted and actual handwritten digits">
+                    <figcaption>The confusion matrix highlights which handwritten digits the model confuses.</figcaption>
+                </figure>
+                <figure class="project-figure">
+                    <img class="project-image" src="{% static 'MainApp/images/machine-learning-regression-example.png' %}" alt="Expected versus predicted values in a California Housing regression exercise">
+                    <figcaption>The repository also includes this California Housing regression exercise, separate from the digit classifier.</figcaption>
+                </figure>
+            </div>
+            {% elif project.slug == 'moas-ambassador-chatbot' %}
+            <p class="eyebrow">07 / PROJECT VISUALS</p>
+            <div class="project-gallery">
+                <figure class="project-figure">
+                    <img class="project-image" src="{% static 'MainApp/images/moas-chatbot-knowledge-sources.png' %}" alt="MOAS Ambassador Chatbot knowledge source documents">
+                    <figcaption>Five OAS-related documents provide the chatbot’s knowledge sources.</figcaption>
+                </figure>
+                <figure class="project-figure">
+                    <img class="project-image" src="{% static 'MainApp/images/moas-chatbot-configuration.png' %}" alt="MOAS Ambassador Chatbot configuration and custom instructions">
+                    <figcaption>Custom instructions guide the chatbot’s tone and how it handles uncertain answers.</figcaption>
+                </figure>
+                <figure class="project-figure">
+                    <img class="project-image" src="{% static 'MainApp/images/moas-chatbot-answer.png' %}" alt="MOAS chatbot answering questions about the purposes of the Organization of American States">
+                    <figcaption>Example exchange about OAS purposes and peaceful dispute resolution.</figcaption>
+                </figure>
+                <figure class="project-figure">
+                    <img class="project-image" src="{% static 'MainApp/images/moas-chatbot-procedure-answer.png' %}" alt="MOAS chatbot responding to a parliamentary procedure question">
+                    <figcaption>Example response to a question about procedure during a MOAS debate.</figcaption>
+                </figure>
+            </div>
             {% elif project.image %}
             <p class="eyebrow">07 / PROJECT VISUAL</p>
             <img class="project-image" src="{{ project.image.url }}" alt="Screenshot or visual for {{ project.title }}">
@@ -99,7 +163,9 @@
         <div class="project-links">
             {% if project.github_url %}<a class="button button-dark" href="{{ project.github_url }}" target="_blank" rel="noopener noreferrer">View GitHub <span aria-hidden="true">↗</span></a>{% endif %}
             {% if project.demo_url %}
-                {% if project.slug == 'n8n-handyman-agent' %}
+                {% if project.slug == 'moas-ambassador-chatbot' %}
+                <a class="button button-outline" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">View chatbot example <span aria-hidden="true">↗</span></a>
+                {% elif project.slug == 'n8n-handyman-agent' %}
                 <a class="button button-outline" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">Watch video demo <span aria-hidden="true">↗</span></a>
                 {% else %}
                 <a class="button button-outline" href="{{ project.demo_url }}" target="_blank" rel="noopener noreferrer">Open project <span aria-hidden="true">↗</span></a>
@@ -113,6 +179,9 @@
                 {% endif %}
             {% endif %}
         </div>
+        {% if project.slug == 'moas-ambassador-chatbot' %}
+        <p class="link-note">This link opens a shared ChatGPT conversation rather than an embedded, interactive chatbot. Access may depend on ChatGPT availability.</p>
+        {% endif %}
     </div>
 </section>
 {% endblock content %}

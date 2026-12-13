@@ -26,6 +26,14 @@ class PortfolioPagesTests(TestCase):
         response = self.client.get(reverse('MainApp:skills'))
 
         self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Programming &amp; Web Development')
+        self.assertContains(response, 'Artificial Intelligence')
+        self.assertContains(response, 'Machine Learning &amp; Data Analytics')
+        self.assertContains(response, 'Business Requirements Analysis')
+        self.assertContains(response, 'Technical Troubleshooting')
+        self.assertContains(response, 'Google Sheets')
+        self.assertContains(response, 'VSCode')
+        self.assertNotContains(response, 'Agent project focused on job search.')
         self.assertContains(
             response,
             'href="https://github.com/allietobin17/langchain_project.git"',
@@ -66,8 +74,8 @@ class PortfolioPagesTests(TestCase):
         self.assertContains(response, 'Rush the River')
         self.assertContains(response, 'Handwritten Digit Classifier')
         self.assertContains(response, 'Rally Pickleball')
+        self.assertContains(response, 'MOAS Ambassador Chatbot')
         self.assertNotContains(response, 'Campus SkillSwap')
-        self.assertNotContains(response, 'Chatbot Project')
 
     def test_project_detail_includes_required_sections(self):
         project = Project.objects.get(slug='pickleball')
@@ -81,9 +89,24 @@ class PortfolioPagesTests(TestCase):
         self.assertContains(response, 'Your role / contribution')
         self.assertContains(response, 'Biggest challenge')
         self.assertContains(response, 'What I learned')
-        self.assertContains(response, 'PROJECT VISUAL')
-        self.assertContains(response, 'Players join private leagues with codes or QR codes')
-        self.assertContains(response, 'four-week league')
+        self.assertContains(response, 'PROJECT VISUALS')
+        self.assertContains(response, 'player join codes and spectator QR codes')
+        self.assertContains(response, 'A local pickleball director')
+        self.assertContains(
+            response,
+            'src="/static/MainApp/images/rally-pickleball-dashboard.png"',
+            html=False,
+        )
+        self.assertContains(
+            response,
+            'src="/static/MainApp/images/rally-pickleball-league-schedule.png"',
+            html=False,
+        )
+        self.assertContains(
+            response,
+            'src="/static/MainApp/images/rally-pickleball-schedule-standings.png"',
+            html=False,
+        )
         self.assertContains(response, 'href="https://github.com/allietobin17/Pickleball"')
         self.assertContains(response, 'href="https://pickleball-78qy.onrender.com/"')
 
@@ -101,7 +124,7 @@ class PortfolioPagesTests(TestCase):
             '<source src="/static/MainApp/videos/rush-the-river.mp4" type="video/mp4">',
             html=False,
         )
-        self.assertContains(response, 'Generative AI for visual development')
+        self.assertContains(response, 'AI image generation')
         self.assertContains(response, 'Initial concept')
         self.assertContains(response, 'Revised poster')
         self.assertContains(
@@ -144,14 +167,23 @@ class PortfolioPagesTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'LangChain Chat Assistant')
-        self.assertContains(response, 'single-prompt example')
+        self.assertContains(response, 'single user question')
         self.assertContains(response, 'Python, LangChain, LangChain OpenAI')
         self.assertContains(response, 'conversation history')
         self.assertContains(
             response,
+            'src="/static/MainApp/images/langchain-chat-assistant.png"',
+            html=False,
+        )
+        self.assertContains(
+            response,
+            'src="/static/MainApp/images/langchain-agent-terminal.png"',
+            html=False,
+        )
+        self.assertContains(
+            response,
             'href="https://github.com/allietobin17/langchain_project.git"',
         )
-        self.assertContains(response, 'A project screenshot or visual will go here.')
         self.assertNotContains(response, '<video', html=False)
 
     def test_digit_classifier_has_project_details_and_repository_link(self):
@@ -162,13 +194,47 @@ class PortfolioPagesTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Handwritten Digit Classifier')
         self.assertContains(response, 'k-nearest neighbors')
-        self.assertContains(response, 'confusion-matrix heatmap')
-        self.assertContains(response, 'Python, scikit-learn, pandas')
+        self.assertContains(response, 'confusion matrix')
+        self.assertContains(response, 'Python, Scikit-learn, Pandas')
         self.assertContains(
             response,
             'href="https://github.com/allietobin17/machinelearning_project.git"',
         )
-        self.assertContains(response, 'A project screenshot or visual will go here.')
+        self.assertContains(
+            response,
+            'src="/static/MainApp/images/handwritten-digit-examples.png"',
+            html=False,
+        )
+        self.assertContains(
+            response,
+            'src="/static/MainApp/images/handwritten-digit-confusion-matrix.png"',
+            html=False,
+        )
+
+    def test_moas_chatbot_has_project_details_visuals_and_shared_conversation(self):
+        project = Project.objects.get(slug='moas-ambassador-chatbot')
+
+        response = self.client.get(project.get_absolute_url())
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'MOAS Ambassador Chatbot')
+        self.assertContains(response, 'five OAS-related documents')
+        self.assertContains(response, 'parliamentary procedure')
+        self.assertContains(
+            response,
+            'src="/static/MainApp/images/moas-chatbot-knowledge-sources.png"',
+            html=False,
+        )
+        self.assertContains(
+            response,
+            'src="/static/MainApp/images/moas-chatbot-configuration.png"',
+            html=False,
+        )
+        self.assertContains(
+            response,
+            'href="https://chatgpt.com/share/6a94e61e-5224-83ea-891f-71d48f089db5"',
+        )
+        self.assertContains(response, 'shared ChatGPT conversation')
 
     def test_handyman_agent_displays_workflow_and_video_link(self):
         project = Project.objects.get(slug='n8n-handyman-agent')
@@ -177,8 +243,8 @@ class PortfolioPagesTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Multi-Agent Handyman Workflow')
-        self.assertContains(response, 'three appointment options')
-        self.assertContains(response, 'Review paths')
+        self.assertContains(response, 'suggests appointment times')
+        self.assertContains(response, 'flags requests that need review')
         self.assertContains(
             response,
             'src="/static/MainApp/images/handyman-agent-workflow.png"',

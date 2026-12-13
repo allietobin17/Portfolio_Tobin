@@ -527,6 +527,27 @@ a:hover {
     margin-top: 10px;
 }
 
+.project-gallery {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.project-gallery .project-figure {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.project-gallery .project-image {
+    margin: 0 auto;
+}
+
+.project-gallery .project-figure figcaption {
+    padding: 0 2px 2px;
+}
+
 .project-demo {
     margin-top: 34px;
 }
@@ -601,7 +622,7 @@ a:hover {
 .skills-grid {
     display: grid;
     gap: 18px;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .skill-card {
@@ -627,6 +648,29 @@ a:hover {
     color: var(--muted);
     font-size: .88rem;
     margin-bottom: 0;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 15px 0 0;
+    padding: 0;
+}
+
+.skill-list li {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: #45514b;
+    font-size: .82rem;
+    padding: 5px 10px;
+}
+
+.skill-card .card-link {
+    display: inline-flex;
+    margin-top: 18px;
 }
 
 .resume-placeholder,
@@ -881,6 +925,10 @@ a:hover {
     }
 
     .poster-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .project-gallery {
         grid-template-columns: 1fr;
     }
 }
