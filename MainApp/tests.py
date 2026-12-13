@@ -11,6 +11,27 @@ class PortfolioPagesTests(TestCase):
                 response = self.client.get(reverse('MainApp:' + page_name))
                 self.assertEqual(response.status_code, 200)
 
+    def test_chatbase_embed_is_included_once_on_every_page(self):
+        page_urls = [
+            reverse('MainApp:' + page_name)
+            for page_name in ('index', 'about', 'projects', 'skills', 'resume', 'contact')
+        ]
+        page_urls.append(
+            Project.objects.get(slug='langchain-job-search-agent').get_absolute_url()
+        )
+
+        for url in page_urls:
+            with self.subTest(url=url):
+                response = self.client.get(url)
+                self.assertEqual(response.status_code, 200)
+                content = response.content.decode()
+                self.assertIn(
+                    'script.src="https://www.chatbase.co/embed.min.js"',
+                    content,
+                )
+                self.assertEqual(content.count('script.id="uq3pShEJou6ZZFDCyoDqb"'), 1)
+                self.assertIn('</script>\n</body>', content)
+
     def test_resume_page_includes_resume_content_and_download(self):
         response = self.client.get(reverse('MainApp:resume'))
 
